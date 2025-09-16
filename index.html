@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Class Recordings</title>
+  <style>
+    :root {
+      --primary: #4361ee;
+      --secondary: #3a0ca3;
+      --accent: #7209b7;
+      --success: #4cc9f0;
+      --light: #f8f9fa;
+      --dark: #212529;
+      --gray: #6c757d;
+      --light-gray: #e9ecef;
+      --border-radius: 12px;
+      --box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      --transition: all 0.3s ease;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      color: var(--dark);
+      line-height: 1.6;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    
+    header {
+      text-align: center;
+      margin-bottom: 30px;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: var(--border-radius);
+      box-shadow: var(--box-shadow);
+      backdrop-filter: blur(10px);
+    }
+    
+    h1 {
+      font-size: 2.5rem;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+    
+    header p {
+      color: var(--gray);
+      font-size: 1.1rem;
+    }
+    
+    .upload-section {
+      background: white;
+      padding: 25px;
+      border-radius: var(--border-radius);
+      box-shadow: var(--box-shadow);
+      margin-bottom: 30px;
+      transition: var(--transition);
+      border-left: 4px solid var(--primary);
+    }
+    
+    .upload-section:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+    }
+    
+    h2 {
+      color: var(--primary);
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--light-gray);
+    }
+    
+    form {
+      margin-bottom: 20px;
+    }
+    
+    .form-group {
+      margin-bottom: 20px;
+    }
+    
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: var(--dark);
+    }
+    
+    input, button {
+      padding: 12px 15px;
+      width: 100%;
+      border: 2px solid var(--light-gray);
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: var(--transition);
+    }
+    
+    input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+    }
+    
+    button {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      padding: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: 0.5s;
+    }
+    
+    button:hover::before {
+      left: 100%;
+    }
+    
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(67, 97, 238, 0.4);
+    }
+    
+    #status, #linkStatus {
+      margin-top: 15px;
+      font-weight: bold;
+      padding: 10px;
+      border-radius: 8px;
+      text-align: center;
+    }
+    
+    .success {
+      background-color: rgba(76, 201, 240, 0.2);
+      color: #0a58ca;
+    }
+    
+    .error {
+      background-color: rgba(220, 53, 69, 0.2);
+      color: #dc3545;
+    }
+    
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      margin-top: 30px;
+      background: white;
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      box-shadow: var(--box-shadow);
+    }
+    
+    th, td {
+      padding: 16px;
+      text-align: center;
+      border-bottom: 1px solid var(--light-gray);
+    }
+    
+    th {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      font-weight: 600;
+      position: sticky;
+      top: 0;
+    }
+    
+    tr:last-child td {
+      border-bottom: none;
+    }
+    
+    tr:hover {
+      background-color: rgba(67, 97, 238, 0.05);
+    }
+    
+    .watch-btn {
+      background: var(--primary);
+      color: white;
+      padding: 8px 16px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-block;
+      transition: var(--transition);
+    }
+    
+    .watch-btn:hover {
+      background: var(--secondary);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 10px rgba(67, 97, 238, 0.3);
+    }
+    
+    /* Responsive design */
+    @media (max-width: 768px) {
+      .container {
+        padding: 10px;
+      }
+      
+      h1 {
+        font-size: 2rem;
+      }
+      
+      .upload-section {
+        padding: 20px;
+      }
+      
+      th, td {
+        padding: 12px 10px;
+      }
+      
+      table {
+        display: block;
+        overflow-x: auto;
+      }
+    }
+    
+    /* Animation for status messages */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    #status, #linkStatus {
+      animation: fadeIn 0.3s ease;
+    }
+    
+    /* Loading animation for table */
+    @keyframes shimmer {
+      0% { background-position: -1000px 0; }
+      100% { background-position: 1000px 0; }
+    }
+    
+    .loading-row td {
+      background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+      background-size: 1000px 100%;
+      animation: shimmer 2s infinite;
+      height: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Class Recordings</h1>
+      <p>Upload recordings or add a link</p>
+    </header>
+
+    <!-- File Upload -->
+    <section class="upload-section">
+      <h2>Upload File</h2>
+      <form id="uploadForm">
+        <div class="form-group">
+          <label for="file">Choose File:</label>
+          <input type="file" id="file">
+        </div>
+        <div class="form-group">
+          <label for="date">Class Date:</label>
+          <input type="date" id="date" required>
+        </div>
+        <div class="form-group">
+          <label for="time">Class Time:</label>
+          <input type="time" id="time" required>
+        </div>
+        <button type="submit">Upload Recording</button>
+      </form>
+      <p id="status"></p>
+    </section>
+
+    <!-- Link Upload -->
+    <section class="upload-section">
+      <h2>Submit Recording Link</h2>
+      <form id="linkForm">
+        <div class="form-group">
+          <label for="link">Paste Drive Link:</label>
+          <input type="url" id="link" placeholder="https://drive.google.com/..." required>
+        </div>
+        <div class="form-group">
+          <label for="linkDate">Class Date:</label>
+          <input type="date" id="linkDate" required>
+        </div>
+        <div class="form-group">
+          <label for="linkTime">Class Time:</label>
+          <input type="time" id="linkTime" required>
+        </div>
+        <button type="submit">Submit Link</button>
+      </form>
+      <p id="linkStatus"></p>
+    </section>
+
+    <!-- Table -->
+    <section>
+      <h2>Class Recordings List</h2>
+      <table id="recordingsTable">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </div>
+
+<script>
+const scriptURL = "https://script.google.com/macros/s/AKfycbyEA-shvTk_On8gp8bzvNrVIC1EmRxr2soUKq69swBEsYSxLxB7dmXnk24FJ6JkwrLr/exec"; // replace with deployed Web App URL
+
+async function loadRecordings(){
+  try{
+    // Show loading state
+    let tbody = document.querySelector("#recordingsTable tbody");
+    tbody.innerHTML = `
+      <tr class="loading-row"><td colspan="3"></td></tr>
+      <tr class="loading-row"><td colspan="3"></td></tr>
+      <tr class="loading-row"><td colspan="3"></td></tr>
+    `;
+    
+    let res = await fetch(scriptURL);
+    let data = await res.json();
+    tbody.innerHTML = "";
+    
+    if (data.length === 0) {
+      tbody.innerHTML = `
+        <tr>
+          <td colspan="3" style="text-align: center; padding: 30px; color: var(--gray);">
+            No recordings available. Upload one using the forms above.
+          </td>
+        </tr>
+      `;
+      return;
+    }
+    
+    data.forEach(row=>{
+      let tr=document.createElement("tr");
+      tr.innerHTML = `
+        <td>${row.date}</td>
+        <td>${row.time}</td>
+        <td><a href="${row.url}" target="_blank" class="watch-btn">Watch</a></td>`;
+      tbody.appendChild(tr);
+    });
+  }catch(err){ 
+    console.error(err); 
+    let tbody = document.querySelector("#recordingsTable tbody");
+    tbody.innerHTML = `
+      <tr>
+        <td colspan="3" style="text-align: center; padding: 30px; color: #dc3545;">
+          Error loading recordings. Please try again later.
+        </td>
+      </tr>
+    `;
+  }
+}
+
+// File Upload
+document.getElementById("uploadForm").addEventListener("submit", e=>{
+  e.preventDefault();
+  const file=document.getElementById("file").files[0];
+  const date=document.getElementById("date").value;
+  const time=document.getElementById("time").value;
+  if(!file) return alert("Choose file");
+
+  const statusElem = document.getElementById("status");
+  statusElem.className = "";
+  
+  const reader=new FileReader();
+  reader.onload=async evt=>{
+    const base64=evt.target.result.split(",")[1];
+    const fd=new FormData();
+    fd.append("type","file");
+    fd.append("file",base64);
+    fd.append("filename",file.name);
+    fd.append("mimeType",file.type);
+    fd.append("date",date);
+    fd.append("time",time);
+    try{
+      let res=await fetch(scriptURL,{method:"POST",body:fd});
+      let data=await res.json();
+      
+      if (data.status === "success") {
+        statusElem.innerText = "Uploaded successfully! ✅";
+        statusElem.className = "success";
+        document.getElementById("uploadForm").reset();
+      } else {
+        statusElem.innerText = "Error uploading file ❌";
+        statusElem.className = "error";
+      }
+      
+      loadRecordings();
+    }catch(err){ 
+      console.error(err); 
+      statusElem.innerText = "Error uploading file ❌";
+      statusElem.className = "error";
+    }
+  }
+  reader.readAsDataURL(file);
+});
+
+// Link Upload
+document.getElementById("linkForm").addEventListener("submit", async e=>{
+  e.preventDefault();
+  const link=document.getElementById("link").value;
+  const date=document.getElementById("linkDate").value;
+  const time=document.getElementById("linkTime").value;
+  
+  const statusElem = document.getElementById("linkStatus");
+  statusElem.className = "";
+  
+  const fd=new FormData();
+  fd.append("type","link");
+  fd.append("url",link);
+  fd.append("date",date);
+  fd.append("time",time);
+  try{
+    let res=await fetch(scriptURL,{method:"POST",body:fd});
+    let data=await res.json();
+    
+    if (data.status === "success") {
+      statusElem.innerText = "Link submitted successfully! ✅";
+      statusElem.className = "success";
+      document.getElementById("linkForm").reset();
+    } else {
+      statusElem.innerText = "Error submitting link ❌";
+      statusElem.className = "error";
+    }
+    
+    loadRecordings();
+  }catch(err){ 
+    console.error(err); 
+    statusElem.innerText = "Error submitting link ❌";
+    statusElem.className = "error";
+  }
+});
+
+loadRecordings();
+</script>
+</body>
+</html>
